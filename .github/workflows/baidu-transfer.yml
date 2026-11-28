@@ -1,10 +1,7 @@
 name: Baidu Transfer Task
 
 on:
-  schedule:
-    # 每六小时执行一次 (UTC时间)
-    - cron: '17 10,11 * * *'
-  workflow_dispatch: # 允许手动触发
+  workflow_dispatch: # 允许手动触发（定时任务已按用户要求关闭）
 
 permissions:
   contents: read
