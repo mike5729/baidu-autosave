@@ -82,7 +82,7 @@ jobs:
 
     - name: Run transfer task (First attempt)
       id: first_attempt
-      timeout-minutes: 7
+      timeout-minutes: 45
       continue-on-error: true
       env:
         BAIDU_COOKIES: ${{ secrets.BAIDU_COOKIES }}
@@ -99,7 +99,7 @@ jobs:
 
     - name: Run transfer task (Second attempt)
       if: steps.first_attempt.outcome == 'failure'
-      timeout-minutes: 10
+      timeout-minutes: 60
       env:
         BAIDU_COOKIES: ${{ secrets.BAIDU_COOKIES }}
         SHARE_URLS: ${{ secrets.SHARE_URLS }}
